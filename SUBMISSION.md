@@ -2,7 +2,7 @@
 **Candidate Name:** Aaryan Raj  
 **Institution & Roll Identifier:** Vellore Institute of Technology, Vellore | 23BCE0243  
 **GitHub Repository Link:** https://github.com/BEINGAARYANRAJ/yubi-challenge-1  
-**Target Commit Hash:** db647cecfed1986e59b843bb808306050e7a3607
+**Target Commit Hash:** bb8931d258bb09d471ac9b930aec97d70e2dd554
 
 ## 1. Problem Definition
 Institutional debt platforms require a deterministic, high-throughput bond pricing engine capable of valuing heterogeneous fixed-income term sheets—fixed, zero-coupon, floating-rate, step-up, amortizing, and callable structures—under strict day-count, stub, and business-day conventions. Beyond theoretical discounted cash-flow valuation, primary issuance and secondary execution require quantifying how investor demand responds to price and yield movements via price elasticity of demand ($\varepsilon_d$).
@@ -39,7 +39,7 @@ Guaranteed non-negotiable invariants verified in `tests/test_invariants.py`:
 - **Sequential (1 worker):** `2683.90 ms`, `372.59 bonds/sec`, `P50 = 2148.00 us`, `P95 = 6845.35 us`, `P99 = 8941.74 us`.
 - **Parallel (4 workers):** `1303.04 ms`, `767.44 bonds/sec` (`2.06x` speedup), `P50 = 2079.80 us`, `P95 = 7305.44 us`, `P99 = 9983.54 us`.
 - **Deterministic Parity:** `SHA-256` matched identically (`2b04bd6ce55e5dfa8f94e33f700e913b090bf3e80c0b19f778adfae0599cb05c`).
-- **Test Suite:** 28/28 unit, API, and invariant tests passed in `2.489 s`.
+- **Test Suite:** 29/29 unit, API, and invariant tests passed in `3.138 s`.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Trade-off:** Immutable frozen dataclasses + `Decimal` prioritize correctness and runtime flexibility over Cython/Rust memory compactness.
