@@ -9,7 +9,12 @@ from decimal import Decimal
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import sys
 from typing import Any, Dict, Tuple
+
+_SRC_DIR = str(Path(__file__).resolve().parent.parent)
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
 from bond_engine.calendar import HolidayCalendar
 from bond_engine.elasticity import (
@@ -615,6 +620,55 @@ class BondEngineHandler(BaseHTTPRequestHandler):
 
 def create_server(host: str = "0.0.0.0", port: int = 8000) -> ThreadingHTTPServer:
     return ThreadingHTTPServer((host, port), BondEngineHandler)
+
+
+def app(environ: Dict[str, Any], start_response: Any) -> list[bytes]:
+    """PEP-3333 WSGI entrypoint for Vercel / production WSGI servers."""
+    method = environ.get("REQUEST_METHOD", "GET").upper()
+    path = environ.get("PATH_INFO", "/")
+
+    if method == "GET" and path in ("/", "/index.html"):
+        raw = WORKBENCH_HTML.encode("utf-8")
+        start_response(
+            "200 OK",
+            [("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(raw)))],
+        )
+        return [raw]
+
+    if method == "GET" and path == "/health":
+        raw = json.dumps({"status": "ok"}).encode("utf-8")
+        start_response(
+            "200 OK",
+            [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(raw)))],
+        )
+        return [raw]
+
+    if method == "POST" and path in ("/api/price", "/api/clearing"):
+        try:
+            length = int(environ.get("CONTENT_LENGTH") or "0")
+            body_bytes = environ["wsgi.input"].read(length) if length > 0 else b"{}"
+            payload = json.loads(body_bytes.decode("utf-8"))
+            result = evaluate_api_payload(payload)
+            raw = json.dumps(result, indent=2).encode("utf-8")
+            start_response(
+                "200 OK",
+                [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(raw)))],
+            )
+            return [raw]
+        except Exception as exc:
+            raw = json.dumps({"error": str(exc)}).encode("utf-8")
+            start_response(
+                "400 Bad Request",
+                [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(raw)))],
+            )
+            return [raw]
+
+    raw = json.dumps({"error": "Not found"}).encode("utf-8")
+    start_response(
+        "404 Not Found",
+        [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(raw)))],
+    )
+    return [raw]
 
 
 def main() -> int:

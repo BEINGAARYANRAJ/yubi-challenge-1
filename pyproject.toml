@@ -15,3 +15,6 @@ bond-engine = "bond_engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.vercel]
+entrypoint = "src/bond_engine/server.py:app"

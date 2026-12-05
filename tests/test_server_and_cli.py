@@ -1,3 +1,4 @@
+import io
 import json
 import threading
 import unittest
@@ -5,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 from bond_engine.cli import run_end_to_end
-from bond_engine.server import create_server, evaluate_api_payload
+from bond_engine.server import app, create_server, evaluate_api_payload
 
 
 class TestServerAndCustomCLI(unittest.TestCase):
@@ -128,6 +129,43 @@ class TestServerAndCustomCLI(unittest.TestCase):
         )
         self.assertIsNotNone(out["clearing"]["clearing_clean_price"])
         self.assertGreater(float(out["clearing"]["clearing_ytm_pct"]), 20.0)
+
+    def test_wsgi_app_entrypoint_routes(self) -> None:
+        statuses = []
+
+        def _start(status, headers):
+            statuses.append(status)
+
+        body = b"".join(app({"REQUEST_METHOD": "GET", "PATH_INFO": "/"}, _start))
+        self.assertEqual(statuses[-1], "200 OK")
+        self.assertIn(b"Yubi", body)
+
+        req_json = json.dumps(
+            {
+                "valuation_date": "2026-12-04",
+                "bond": {
+                    "bond_id": "WSGI_TEST",
+                    "issue_date": "2026-01-15",
+                    "maturity_date": "2029-01-15",
+                    "coupon_rate": "0.08",
+                    "frequency": 2,
+                },
+            }
+        ).encode("utf-8")
+        resp_bytes = b"".join(
+            app(
+                {
+                    "REQUEST_METHOD": "POST",
+                    "PATH_INFO": "/api/price",
+                    "CONTENT_LENGTH": str(len(req_json)),
+                    "wsgi.input": io.BytesIO(req_json),
+                },
+                _start,
+            )
+        )
+        self.assertEqual(statuses[-1], "200 OK")
+        parsed = json.loads(resp_bytes.decode("utf-8"))
+        self.assertEqual(parsed["pricing"]["bond_id"], "WSGI_TEST")
 
 
 if __name__ == "__main__":
