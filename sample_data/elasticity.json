@@ -1,0 +1,33 @@
+{
+  "target_bond_id": "IN002026_GSEC_10Y",
+  "scenarios": [
+    {
+      "name": "isoelastic_demand",
+      "model_type": "ISOELASTIC",
+      "target_supply": "525.00",
+      "reference_price": "100.00",
+      "reference_quantity": "500.00",
+      "elasticity": "-2.8"
+    },
+    {
+      "name": "logistic_book_building",
+      "model_type": "LOGISTIC",
+      "target_supply": "600.00",
+      "max_quantity": "1000.00",
+      "midpoint_price": "99.80",
+      "steepness": "0.45"
+    },
+    {
+      "name": "institutional_order_book",
+      "model_type": "ORDER_BOOK",
+      "target_supply": "550.00",
+      "price_band": "0.30",
+      "tranches": [
+        {"bidder_id": "PENSION_A", "limit_price": "101.00", "quantity": "180.00"},
+        {"bidder_id": "MUTUAL_FUND_B", "limit_price": "100.25", "quantity": "240.00"},
+        {"bidder_id": "INSURER_C", "limit_price": "99.50", "quantity": "300.00"},
+        {"bidder_id": "TREASURY_D", "limit_price": "98.75", "quantity": "250.00"}
+      ]
+    }
+  ]
+}

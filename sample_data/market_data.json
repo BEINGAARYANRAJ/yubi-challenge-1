@@ -1,0 +1,48 @@
+{
+  "valuation_date": "2026-12-04",
+  "as_of_timestamp": "2026-12-04T16:30:00",
+  "calendar_name": "MUMBAI_FI",
+  "max_staleness_seconds": 86400,
+  "holidays": [
+    "2026-12-25",
+    "2027-01-26",
+    "2027-05-01",
+    "2027-08-15",
+    "2027-10-02"
+  ],
+  "benchmark_curve": {
+    "curve_id": "INR_GSEC_BENCH",
+    "interpolation": "LOG_LINEAR_DF",
+    "day_count": "ACT/365F",
+    "points": [
+      {"tenor_years": "0.25", "zero_rate": "0.0640"},
+      {"tenor_years": "0.50", "zero_rate": "0.0650"},
+      {"tenor_years": "1.00", "zero_rate": "0.0662"},
+      {"tenor_years": "2.00", "zero_rate": "0.0675"},
+      {"tenor_years": "3.00", "zero_rate": "0.0685"},
+      {"tenor_years": "5.00", "zero_rate": "0.0702"},
+      {"tenor_years": "7.00", "zero_rate": "0.0715"},
+      {"tenor_years": "10.00", "zero_rate": "0.0725"},
+      {"tenor_years": "15.00", "zero_rate": "0.0734"},
+      {"tenor_years": "30.00", "zero_rate": "0.0742"}
+    ]
+  },
+  "spread_curves": {
+    "SOVEREIGN": [
+      {"tenor_years": "1.0", "zero_rate": "0.0000"},
+      {"tenor_years": "10.0", "zero_rate": "0.0000"}
+    ],
+    "AAA_PSU": [
+      {"tenor_years": "1.0", "zero_rate": "0.0045"},
+      {"tenor_years": "10.0", "zero_rate": "0.0065"}
+    ],
+    "IG_CORP": [
+      {"tenor_years": "1.0", "zero_rate": "0.0110"},
+      {"tenor_years": "10.0", "zero_rate": "0.0155"}
+    ],
+    "HY_CORP": [
+      {"tenor_years": "1.0", "zero_rate": "0.0320"},
+      {"tenor_years": "10.0", "zero_rate": "0.0410"}
+    ]
+  }
+}

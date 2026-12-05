@@ -1,0 +1,104 @@
+{
+  "bonds": [
+    {
+      "bond_id": "IN002026_GSEC_10Y",
+      "issue_date": "2025-08-15",
+      "maturity_date": "2035-08-15",
+      "face_value": "100",
+      "coupon_rate": "0.0726",
+      "frequency": 2,
+      "bond_type": "FIXED",
+      "day_count": "30/360_US",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "stub_convention": "SHORT_FRONT",
+      "eom_rule": true,
+      "credit_sector": "SOVEREIGN"
+    },
+    {
+      "bond_id": "YUBI_CORP_CALLABLE_2031",
+      "issue_date": "2026-01-10",
+      "maturity_date": "2031-03-15",
+      "face_value": "100",
+      "coupon_rate": "0.0885",
+      "frequency": 2,
+      "bond_type": "FIXED",
+      "day_count": "ACT/ACT_ICMA",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "stub_convention": "LONG_FRONT",
+      "eom_rule": false,
+      "credit_sector": "IG_CORP",
+      "option_schedule": [
+        {"exercise_date": "2028-09-15", "strike_price": "101.25", "option_type": "CALL"},
+        {"exercise_date": "2029-09-15", "strike_price": "100.50", "option_type": "CALL"}
+      ]
+    },
+    {
+      "bond_id": "PSU_FRN_CAP_FLOOR_2029",
+      "issue_date": "2026-06-30",
+      "maturity_date": "2029-06-30",
+      "face_value": "100",
+      "coupon_rate": "0.0660",
+      "frequency": 4,
+      "bond_type": "FLOATING",
+      "day_count": "ACT/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "stub_convention": "SHORT_BACK",
+      "eom_rule": true,
+      "spread": "0.0145",
+      "floor_rate": "0.0650",
+      "cap_rate": "0.1050",
+      "fixing_rate": "0.0665",
+      "credit_sector": "AAA_PSU"
+    },
+    {
+      "bond_id": "INFRA_AMORT_SINKING_2030",
+      "issue_date": "2025-11-30",
+      "maturity_date": "2030-11-30",
+      "face_value": "100",
+      "coupon_rate": "0.0840",
+      "frequency": 2,
+      "bond_type": "AMORTIZING",
+      "day_count": "ACT/365F",
+      "business_day_convention": "FOLLOWING",
+      "stub_convention": "SHORT_FRONT",
+      "eom_rule": true,
+      "credit_sector": "IG_CORP",
+      "amortization_schedule": [
+        {"payment_date": "2027-11-30", "principal_amount": "20"},
+        {"payment_date": "2028-11-30", "principal_amount": "25"},
+        {"payment_date": "2029-11-30", "principal_amount": "25"}
+      ]
+    },
+    {
+      "bond_id": "NBFC_STEPUP_2031",
+      "issue_date": "2026-02-28",
+      "maturity_date": "2031-02-28",
+      "face_value": "100",
+      "coupon_rate": "0.0825",
+      "frequency": 2,
+      "bond_type": "STEP_UP",
+      "day_count": "30E/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "stub_convention": "SHORT_FRONT",
+      "eom_rule": true,
+      "credit_sector": "HY_CORP",
+      "coupon_steps": [
+        {"effective_date": "2028-02-29", "annual_rate": "0.0925"},
+        {"effective_date": "2029-08-31", "annual_rate": "0.1025"}
+      ]
+    },
+    {
+      "bond_id": "ZCB_DISCOUNT_2032",
+      "issue_date": "2026-04-01",
+      "maturity_date": "2032-04-01",
+      "face_value": "100",
+      "coupon_rate": "0",
+      "frequency": 0,
+      "bond_type": "ZERO_COUPON",
+      "day_count": "ACT/ACT_ISDA",
+      "business_day_convention": "FOLLOWING",
+      "credit_sector": "IG_CORP",
+      "market_clean_price": "62.50"
+    }
+  ]
+}
